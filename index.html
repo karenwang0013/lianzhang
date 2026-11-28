@@ -4199,7 +4199,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
   }
 
   /* ---------- 启动版本比对（同热量账本） ---------- */
-  var APP_VERSION = 'v7.54';
+  var APP_VERSION = 'v7.55';
   /* 版本徽标统一从 APP_VERSION 取，不再写死在 HTML（v7.05） */
   $$('.btag, .vtag').forEach(function(el){ el.textContent = APP_VERSION; });
   var relVal = $('#openRel .val'); if (relVal) relVal.textContent = APP_VERSION;
@@ -4237,6 +4237,8 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
 
   /* ---------- 更新记录 ---------- */
   var RELEASES = [
+    { v:'v7.55', d:'11-28', items:[
+      '修：昨天多吃的千卡不再硬除成有氧分钟数（多 1183 千卡会算出「加练 295 分钟」）。增肌期一次最多 30 分钟、一周 2–3 次，剩下的大头改成从接下来几天预算里扣' ] },
     { v:'v7.54', d:'11-28', items:[
       '有氧不再只记时长：跑步机/快走记坡度+速度，爬楼机记速度，椭圆机/单车记阻力+速度；每条记录都存下来，卡片和「最近几次」显示上次的坡度速度' ] },
     { v:'v7.53', d:'11-28', items:[
@@ -6094,19 +6096,23 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     if (over < 300){
       el.classList.add('idle');
       el.innerHTML = head('热量账本 · 数据互通', '暂无要求', true) +
-        '<p class="tbnote">热量账本昨天吃得比平时多 300 千卡以上时，这里会写清多出多少、建议今天加练多少分钟有氧。</p>';
+        '<p class="tbnote">热量账本昨天吃得比平时多 300 千卡以上时，这里会写清多出多少、建议练多久有氧，剩下的从接下来几天的预算里扣。</p>';
       return;
     }
     el.classList.remove('idle');
-    var mins = Math.round(over / 4 / 5) * 5;
+    /* 增肌期有氧是配菜不是主菜（她 2026-11-28 的原话：一周最多两三次、一次半小时）。
+       原来 over/4 直接当分钟数，多 1183 千卡就给出「加练 295 分钟」这种不可能的数字 —— 必须封顶。 */
+    var need = Math.round(over / 4);
+    var mins = Math.min(need, 30);
+    var rest = Math.round((over - mins * 4) / 10) * 10;
     var stale = (DIET.last && DIET.last < todayISO()) ? '数据到 ' + DIET.last.slice(5) : '昨天';
     el.innerHTML = head('热量账本 · 今日建议', '需加练', false) +
       '<div class="tbrows">' +
         row('摄入', DIET.yKcal, '千卡') +
         row('比平时多', over, '千卡') +
-        row('建议加练有氧', mins, '分钟') +
+        row('建议有氧', mins, '分钟') +
       '</div>' +
-      '<p class="tbnote">' + stale + ' · 快走或单车，约 4 千卡/分钟。不想加练就把这 ' + over + ' 千卡从今天预算里扣掉。</p>';
+      '<p class="tbnote">' + stale + ' · 快走或单车 ' + mins + ' 分钟约 ' + (mins * 4) + ' 千卡，一周 2–3 次就够，别靠加练硬补；剩下约 ' + rest + ' 千卡从接下来几天的预算里扣。</p>';
   }
 
   /* ---------- 初始化 ---------- */
