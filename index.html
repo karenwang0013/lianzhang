@@ -4199,7 +4199,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
   }
 
   /* ---------- 启动版本比对（同热量账本） ---------- */
-  var APP_VERSION = 'v7.55';
+  var APP_VERSION = 'v7.56';
   /* 版本徽标统一从 APP_VERSION 取，不再写死在 HTML（v7.05） */
   $$('.btag, .vtag').forEach(function(el){ el.textContent = APP_VERSION; });
   var relVal = $('#openRel .val'); if (relVal) relVal.textContent = APP_VERSION;
@@ -4237,6 +4237,8 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
 
   /* ---------- 更新记录 ---------- */
   var RELEASES = [
+    { v:'v7.56', d:'11-28', items:[
+      '热量账本那张卡不再给「有氧抵千卡」的处方：食物热量、消耗、4 千卡/分钟都是估算，相除出来的分钟数是假精度。改成只报昨天摄入、近 14 天平均、每天每公斤蛋白，并写清有氧固定一周 2–3 次、跟吃多少无关' ] },
     { v:'v7.55', d:'11-28', items:[
       '修：昨天多吃的千卡不再硬除成有氧分钟数（多 1183 千卡会算出「加练 295 分钟」）。增肌期一次最多 30 分钟、一周 2–3 次，剩下的大头改成从接下来几天预算里扣' ] },
     { v:'v7.54', d:'11-28', items:[
@@ -6083,36 +6085,35 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     paintDietAlert();
   }
 
-  /* v7.08：热量账本 → 练账的提醒条 —— 昨天吃得比平时多 ≥300 千卡就提示今天加练有氧（约 4 千卡/分钟） */
+  /* 热量账本 → 练账的互投卡。v7.56 起不再给「用有氧抵扣多少千卡」的处方：食物热量、TDEE、4 千卡/分钟
+     全是估算值，相乘除出来的分钟数是假精度（她 2026-11-28：「人的身体不是吃 10 消耗 5 就剩 15」）。
+     增肌真正有意义的是趋势和蛋白 —— 这里只报昨天吃了多少、近 14 天平均、每天每公斤蛋白。 */
   function paintDietAlert(){
     var el = $('#dietAlert'); if (!el) return;
-    /* v7.24：和热量账本那边同一套「标题 + 数据行 + 说明」版式，不再是一大句话 */
-    var over = (DIET && DIET.yKcal != null) ? Math.round(DIET.yKcal - DIET.kcal) : 0;
     var row = function(k, v, u){ return '<div class="tbrow"><span class="k">' + k + '</span><span class="v">' + v + (u ? '<em>' + u + '</em>' : '') + '</span></div>'; };
     var head = function(title, tag, idle){
       return '<div class="tbhd"><span class="tbt">' + title + '</span><span class="tbtag' + (idle ? ' g' : '') + '">' + tag + '</span></div>';
     };
     el.hidden = false;
-    if (over < 300){
+    if (!DIET || DIET.yKcal == null){
       el.classList.add('idle');
-      el.innerHTML = head('热量账本 · 数据互通', '暂无要求', true) +
-        '<p class="tbnote">热量账本昨天吃得比平时多 300 千卡以上时，这里会写清多出多少、建议练多久有氧，剩下的从接下来几天的预算里扣。</p>';
+      el.innerHTML = head('热量账本 · 数据互通', '还没有数据', true) +
+        '<p class="tbnote">热量账本还没读到昨天以前的记录。读到之后这里显示昨天吃了多少、近 14 天平均、以及每天每公斤吃了多少蛋白。</p>';
       return;
     }
     el.classList.remove('idle');
-    /* 增肌期有氧是配菜不是主菜（她 2026-11-28 的原话：一周最多两三次、一次半小时）。
-       原来 over/4 直接当分钟数，多 1183 千卡就给出「加练 295 分钟」这种不可能的数字 —— 必须封顶。 */
-    var need = Math.round(over / 4);
-    var mins = Math.min(need, 30);
-    var rest = Math.round((over - mins * 4) / 10) * 10;
-    var stale = (DIET.last && DIET.last < todayISO()) ? '数据到 ' + DIET.last.slice(5) : '昨天';
-    el.innerHTML = head('热量账本 · 今日建议', '需加练', false) +
+    var pk = DIET.proteinGkg, w = DIET.weight;
+    var short = (pk != null && w) ? Math.round((1.8 - pk) * w) : 0;
+    var stale = (DIET.last && DIET.last < todayISO()) ? '数据到 ' + DIET.last.slice(5) : '';
+    el.innerHTML = head('热量账本 · 摄入与蛋白', (short > 0 ? '蛋白偏低' : '蛋白够'), false) +
       '<div class="tbrows">' +
-        row('摄入', DIET.yKcal, '千卡') +
-        row('比平时多', over, '千卡') +
-        row('建议有氧', mins, '分钟') +
+        row('昨天摄入', DIET.yKcal, '千卡') +
+        row('近 14 天平均', DIET.kcal, '千卡') +
+        row('蛋白', (pk != null ? pk : '—'), 'g/kg') +
       '</div>' +
-      '<p class="tbnote">' + stale + ' · 快走或单车 ' + mins + ' 分钟约 ' + (mins * 4) + ' 千卡，一周 2–3 次就够，别靠加练硬补；剩下约 ' + rest + ' 千卡从接下来几天的预算里扣。</p>';
+      '<p class="tbnote">' + (stale ? stale + ' · ' : '') + '一天多吃不用拿有氧去抵，增肌看的是趋势不是单日差额。' +
+        (short > 0 ? '蛋白按 ' + w + ' kg 算每天还差约 ' + short + ' g（增肌要 1.8–2.2 g/kg）。' : '') +
+        '有氧固定一周 2–3 次、每次 30 分钟，和当天吃了多少无关。</p>';
   }
 
   /* ---------- 初始化 ---------- */
