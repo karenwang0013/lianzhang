@@ -2775,7 +2775,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     '绳索下压':0.35, '哑铃弯举':0.13, '锤式弯举':0.13,
     '腿弯举':0.35, '站姿提踵':1.00, '坐姿提踵':0.70, '卷腹':0.00,
     '哑铃卧推':0.22, '上斜杠铃卧推':0.50, '器械推胸':0.55, '史密斯卧推':0.55,
-    '绳索夹胸':0.20, '蝴蝶机夹胸':0.35, '哑铃飞鸟':0.10, '俯卧撑':0.00,
+    '绳索夹胸':0.20, '站姿夹胸':0.20, '蝴蝶机夹胸':0.35, '哑铃飞鸟':0.10, '俯卧撑':0.00,
     '高位下拉':0.60, '杠铃划船':0.55, 'T杠划船':0.55, '直臂下压':0.20, '辅助引体':0.00, '山羊挺身':0.00,
     '杠铃推举':0.40, '器械推肩':0.35, '绳索侧平举':0.06, '哑铃前平举':0.06, '反向飞鸟':0.06, '俯身飞鸟':0.06,
     '哈克深蹲':1.30, '史密斯深蹲':0.85, '高脚杯深蹲':0.40, '保加利亚分腿蹲':0.28,
@@ -2946,6 +2946,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
       { n:'器械推胸', g:'A', sets:3, rep:'10–12', kg:40, rest:90, m:'chest' },
       { n:'史密斯卧推', g:'A', sets:3, rep:'8–10', kg:50, rest:120, m:'chest' },
       { n:'绳索夹胸', g:'B', sets:3, rep:'12–15', kg:15, rest:60, m:'chest' },
+      { n:'站姿夹胸', g:'B', sets:3, rep:'12–15', kg:15, rest:60, m:'chest' },
       { n:'蝴蝶机夹胸', g:'B', sets:3, rep:'12–15', kg:20, rest:60, m:'chest' },
       { n:'哑铃飞鸟', g:'B', sets:3, rep:'12–15', kg:12, rest:60, m:'chest' },
       { n:'俯卧撑', g:'B', sets:3, rep:'12–20', kg:0, rest:60, m:'chest' },
@@ -4199,7 +4200,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
   }
 
   /* ---------- 启动版本比对（同热量账本） ---------- */
-  var APP_VERSION = 'v7.56';
+  var APP_VERSION = 'v7.57';
   /* 版本徽标统一从 APP_VERSION 取，不再写死在 HTML（v7.05） */
   $$('.btag, .vtag').forEach(function(el){ el.textContent = APP_VERSION; });
   var relVal = $('#openRel .val'); if (relVal) relVal.textContent = APP_VERSION;
@@ -4237,6 +4238,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
 
   /* ---------- 更新记录 ---------- */
   var RELEASES = [
+    { v:'v7.57', d:'12-02', items:['加：动作库「胸」组新增「站姿夹胸」（3 组 × 12–15，起始 15kg），「＋ 加动作」里能选到了'] },
     { v:'v7.56', d:'11-28', items:[
       '热量账本那张卡不再给「有氧抵千卡」的处方：食物热量、消耗、4 千卡/分钟都是估算，相除出来的分钟数是假精度。改成只报昨天摄入、近 14 天平均、每天每公斤蛋白，并写清有氧固定一周 2–3 次、跟吃多少无关' ] },
     { v:'v7.55', d:'11-28', items:[
