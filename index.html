@@ -2521,18 +2521,20 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     /* v7.51：只留两个阶段 —— 三分化（基础版：推/拉/腿）、四分化（进阶版：胸三头/背二头/肩腹/腿核心）
        照她 2026-11-28 给的表录；每肌群一周练一次，练一休一，7 天一轮。 */
     /* v7.60：三分化精简重设计（66.4kg · 174cm · 体脂约16.7%）：每天 5 个动作，去掉重叠动作（飞鸟/颈后臂屈伸/反手下拉/杠铃划船/腿屈伸/反向飞鸟），kg 按云端日志里他真实练过的重量 */
+    /* v7.63：AI 规划只排高效的增肌基本动作 —— 卧推只用杠铃/史密斯/上斜杠铃，侧平举只用哑铃，
+       去掉绳索侧平举 / 绳索夹胸 / 绳索下压 / 绳索弯举 / 面拉 / 哑铃卧推 / 仰卧臂屈伸等花哨变式 */
     push3: [
       {n:'平板杠铃卧推',g:'S',sets:4,rep:'8–10',kg:50,rest:120,m:'chest'},
-      {n:'上斜哑铃卧推',g:'A',sets:3,rep:'10–12',kg:20,rest:90,m:'chest'},
+      {n:'上斜杠铃卧推',g:'A',sets:3,rep:'10–12',kg:25,rest:120,m:'chest'},
       {n:'蝴蝶机夹胸',g:'A',sets:3,rep:'12–15',kg:35,rest:60,m:'chest'},
       {n:'坐姿哑铃推肩',g:'B',sets:3,rep:'10–12',kg:12.5,rest:90,m:'shoulder'},
-      {n:'绳索下压',g:'B',sets:3,rep:'12–15',kg:25,rest:60,m:'triceps'}
+      {n:'窄距卧推',g:'B',sets:3,rep:'10–12',kg:25,rest:90,m:'triceps'}
     ],
     pull3: [
       {n:'高位下拉',g:'S',sets:4,rep:'10–12',kg:55,rest:120,m:'back'},
-      {n:'坐姿绳索划船',g:'S',sets:4,rep:'12–14',kg:32,rest:90,m:'back'},
+      {n:'杠铃划船',g:'S',sets:4,rep:'8–12',kg:30,rest:90,m:'back'},
       {n:'单臂哑铃划船',g:'A',sets:3,rep:'10–12',kg:20,rest:90,m:'back'},
-      {n:'绳索弯举',g:'B',sets:3,rep:'12',kg:31.5,rest:60,m:'biceps'},
+      {n:'哑铃弯举',g:'B',sets:3,rep:'12',kg:12,rest:60,m:'biceps'},
       {n:'锤式弯举',g:'B',sets:3,rep:'12',kg:10,rest:60,m:'biceps'}
     ],
     legs3: [
@@ -2543,30 +2545,30 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
       {n:'哑铃侧平举',g:'B',sets:4,rep:'12–15',kg:7.5,rest:60,m:'shoulder'}
     ],
     ct4: [
-      {n:'哑铃卧推',g:'S',sets:4,rep:'8–12',kg:22,rest:120,m:'chest'},
-      {n:'上斜哑铃卧推',g:'A',sets:3,rep:'8–12',kg:28,rest:120,m:'chest'},
+      {n:'史密斯杠铃卧推',g:'S',sets:4,rep:'8–12',kg:30,rest:120,m:'chest'},
+      {n:'上斜杠铃卧推',g:'A',sets:3,rep:'8–12',kg:25,rest:120,m:'chest'},
+      {n:'窄距卧推',g:'A',sets:3,rep:'8–12',kg:20,rest:90,m:'triceps'},
       {n:'蝴蝶机夹胸',g:'B',sets:3,rep:'12',kg:20,rest:60,m:'chest'},
-      {n:'哑铃颈后臂屈伸',g:'B',sets:3,rep:'10–15',kg:12,rest:60,m:'triceps'},
-      {n:'仰卧哑铃臂屈伸',g:'B',sets:3,rep:'10–15',kg:6,rest:60,m:'triceps'}
+      {n:'双杠臂屈伸',g:'B',sets:3,rep:'力竭',kg:0,rest:90,m:'triceps'}
     ],
     bb4: [
       {n:'引体向上',g:'S',sets:4,rep:'力竭',kg:0,rest:120,m:'back'},
-      {n:'俯身哑铃划船',g:'A',sets:4,rep:'8–12',kg:14,rest:90,m:'back'},
+      {n:'杠铃划船',g:'A',sets:4,rep:'8–12',kg:30,rest:90,m:'back'},
       {n:'高位下拉',g:'A',sets:3,rep:'10–12',kg:40,rest:90,m:'back'},
       {n:'哑铃弯举',g:'B',sets:3,rep:'10–15',kg:12,rest:60,m:'biceps'},
-      {n:'坐姿集中弯举',g:'B',sets:3,rep:'10–15',kg:4.5,rest:60,m:'biceps'}
+      {n:'锤式弯举',g:'B',sets:3,rep:'10–15',kg:10,rest:60,m:'biceps'}
     ],
     sho4: [
       {n:'坐姿哑铃推肩',g:'S',sets:4,rep:'8–12',kg:20,rest:120,m:'shoulder'},
-      {n:'绳索侧平举',g:'A',sets:4,rep:'12–15',kg:5,rest:60,m:'shoulder'},
+      {n:'哑铃侧平举',g:'A',sets:4,rep:'12–15',kg:7.5,rest:60,m:'shoulder'},
       {n:'俯身飞鸟',g:'B',sets:3,rep:'12–15',kg:8,rest:45,m:'shoulder'},
       {n:'悬垂举腿',g:'B',sets:3,rep:'15–20',kg:0,rest:60,m:'core'},
       {n:'卷腹',g:'B',sets:3,rep:'15–20',kg:0,rest:45,m:'core'}
     ],
     lg4: [
       {n:'杠铃深蹲',g:'S',sets:4,rep:'8–12',kg:80,rest:180,m:'quads'},
+      {n:'罗马尼亚硬拉',g:'A',sets:3,rep:'10–12',kg:30,rest:120,m:'hamstring'},
       {n:'腿弯举',g:'B',sets:3,rep:'10–15',kg:35,rest:60,m:'hamstring'},
-      {n:'腿屈伸',g:'B',sets:3,rep:'12–15',kg:15,rest:60,m:'quads'},
       {n:'站姿提踵',g:'B',sets:3,rep:'15–20',kg:60,rest:45,m:'calves'},
       {n:'平板支撑',g:'B',sets:3,rep:'60 秒',kg:0,rest:45,m:'core'}
     ],
@@ -2585,16 +2587,16 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     /* v7.37：减脂版分化 —— 按「体脂率下降顺序」那套：胸+三头（带前束）/ 背+二头（带后束）/ 腿+肩 / 肩单独 */
     fpush: [
       {n:'平板杠铃卧推',g:'S',sets:4,rep:'6–8',kg:80,rest:150,m:'chest'},
-      {n:'上斜哑铃卧推',g:'A',sets:3,rep:'8–10',kg:28,rest:120,m:'chest'},
-      {n:'绳索夹胸',g:'B',sets:3,rep:'12–15',kg:15,rest:60,m:'chest'},
-      {n:'绳索下压',g:'B',sets:3,rep:'12',kg:25,rest:60,m:'triceps'},
-      {n:'窄距卧推',g:'A',sets:3,rep:'8–10',kg:35,rest:90,m:'triceps'}
+      {n:'上斜杠铃卧推',g:'A',sets:3,rep:'8–10',kg:25,rest:120,m:'chest'},
+      {n:'窄距卧推',g:'A',sets:3,rep:'8–10',kg:20,rest:90,m:'triceps'},
+      {n:'蝴蝶机夹胸',g:'B',sets:3,rep:'12–15',kg:35,rest:60,m:'chest'},
+      {n:'双杠臂屈伸',g:'B',sets:3,rep:'力竭',kg:0,rest:90,m:'triceps'}
     ],
     fpull: [
       {n:'引体向上',g:'S',sets:4,rep:'力竭-1',kg:0,rest:120,m:'back'},
-      {n:'坐姿绳索划船',g:'A',sets:3,rep:'10',kg:50,rest:90,m:'back'},
-      {n:'单臂哑铃划船',g:'A',sets:3,rep:'10',kg:30,rest:90,m:'back'},
-      {n:'面拉',g:'B',sets:3,rep:'15',kg:20,rest:60,m:'shoulder'},
+      {n:'杠铃划船',g:'A',sets:3,rep:'8–12',kg:30,rest:90,m:'back'},
+      {n:'高位下拉',g:'A',sets:3,rep:'10–12',kg:55,rest:90,m:'back'},
+      {n:'俯身飞鸟',g:'B',sets:3,rep:'15',kg:8,rest:60,m:'shoulder'},
       {n:'哑铃弯举',g:'B',sets:3,rep:'12',kg:12,rest:60,m:'biceps'},
       {n:'锤式弯举',g:'B',sets:3,rep:'12',kg:10,rest:60,m:'biceps'}
     ],
@@ -2610,19 +2612,19 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     fshoulder: [
       {n:'坐姿哑铃推肩',g:'S',sets:4,rep:'10',kg:20,rest:90,m:'shoulder'},
       {n:'哑铃侧平举',g:'A',sets:4,rep:'15',kg:10,rest:60,m:'shoulder'},
-      {n:'绳索侧平举',g:'B',sets:3,rep:'15',kg:5,rest:45,m:'shoulder'},
+      {n:'器械侧平举',g:'B',sets:3,rep:'15',kg:20,rest:45,m:'shoulder'},
       {n:'反向飞鸟',g:'B',sets:3,rep:'15',kg:8,rest:45,m:'shoulder'}
     ]
   };
 
   var TITLE = {
-    push3:['胸+肩+三头','PUSH','卧推 · 上斜 · 夹胸 · 推肩 · 下压',50],
+    push3:['胸+肩+三头','PUSH','卧推 · 上斜 · 夹胸 · 推肩 · 窄距',50],
     pull3:['背+二头','PULL','下拉 · 划船 · 弯举',50],
     legs3:['腿+肩','LEGS','深蹲 · 腿举 · 硬拉 · 侧平举',55],
     ct4:['胸+三头','CHEST · TRI','卧推 · 上斜 · 夹胸 · 三头',50],
     bb4:['背+二头','BACK · BI','引体 · 划船 · 下拉 · 二头',50],
     sho4:['肩+腹','SHOULDER · ABS','推肩 · 中束 · 后束 · 腹',45],
-    lg4:['腿+核心','LEGS · CORE','深蹲 · 弯举 · 屈伸 · 小腿 · 平板',55],
+    lg4:['腿+核心','LEGS · CORE','深蹲 · 硬拉 · 弯举 · 小腿 · 平板',55],
     ub:['胸背+手臂','UPPER','卧推 · 引体 · 侧 · 二头',50],
     sl2:['肩+腿','SHO · LEGS','深蹲 · 硬拉 · 推 · 侧',50],
     fpush:['推','PUSH','胸 · 三头 · 前束',50],
@@ -2781,10 +2783,10 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     '坐姿哑铃推肩':0.14, '哑铃侧平举':0.075, '面拉':0.22,
     '绳索下压':0.35, '哑铃弯举':0.13, '锤式弯举':0.13,
     '腿弯举':0.35, '站姿提踵':1.00, '坐姿提踵':0.70, '卷腹':0.00,
-    '哑铃卧推':0.22, '上斜杠铃卧推':0.50, '器械推胸':0.55, '史密斯卧推':0.55,
+    '哑铃卧推':0.22, '上斜杠铃卧推':0.50, '器械推胸':0.55, '史密斯杠铃卧推':0.55,
     '绳索夹胸':0.20, '站姿夹胸':0.20, '蝴蝶机夹胸':0.35, '哑铃飞鸟':0.10, '俯卧撑':0.00,
     '高位下拉':0.60, '杠铃划船':0.55, 'T杠划船':0.55, '直臂下压':0.20, '辅助引体':0.00, '山羊挺身':0.00,
-    '杠铃推举':0.40, '器械推肩':0.35, '绳索侧平举':0.06, '绳索前平举':0.06, '哑铃前平举':0.06, '反向飞鸟':0.06, '俯身飞鸟':0.06,
+    '杠铃推举':0.40, '器械推肩':0.35, '器械侧平举':0.06, '绳索侧平举':0.06, '绳索前平举':0.06, '哑铃前平举':0.06, '反向飞鸟':0.06, '俯身飞鸟':0.06,
     '哈克深蹲':1.30, '史密斯深蹲':0.85, '高脚杯深蹲':0.40, '保加利亚分腿蹲':0.28,
     '臀桥':1.10, '髋外展':0.45, '腿举提踵':1.60, '坐姿腿弯举':0.30,
     '窄距卧推':0.55, '哑铃颈后臂屈伸':0.14, '绳索弯举':0.13, '牧师凳弯举':0.13, 'EZ杠弯举':0.13,
@@ -2880,7 +2882,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     '哑铃卧推':{g:'A',sets:4,rep:'8–10',kg:26,rest:120,m:'chest'},
     '上斜杠铃卧推':{g:'A',sets:3,rep:'8',kg:50,rest:120,m:'chest'},
     '器械推胸':{g:'B',sets:3,rep:'12',kg:50,rest:75,m:'chest'},
-    '史密斯卧推':{g:'A',sets:3,rep:'8',kg:60,rest:105,m:'chest'},
+    '史密斯杠铃卧推':{g:'A',sets:3,rep:'8',kg:60,rest:105,m:'chest'},
     '俯卧撑':{g:'B',sets:3,rep:'力竭',kg:0,rest:60,m:'chest'},
     '反向飞鸟':{g:'B',sets:3,rep:'15',kg:8,rest:60,m:'shoulder'},
     '俯身飞鸟':{g:'B',sets:3,rep:'15',kg:8,rest:60,m:'shoulder'},
@@ -2903,7 +2905,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     '腿举':['哈克深蹲','高脚杯深蹲','保加利亚分腿蹲','腿举提踵'],
     '腿弯举':['坐姿腿弯举','臀桥','髋外展'],
     '站姿提踵':['坐姿提踵','腿举提踵'],
-    '平板杠铃卧推':['哑铃卧推','器械推胸','史密斯卧推','俯卧撑','窄距卧推'],
+    '平板杠铃卧推':['哑铃卧推','器械推胸','史密斯杠铃卧推','俯卧撑','窄距卧推'],
     '上斜哑铃卧推':['上斜杠铃卧推','器械推胸','哑铃卧推'],
     '引体向上':['高位下拉','辅助引体','坐姿绳索划船'],
     '坐姿绳索划船':['单臂哑铃划船','T杠划船','高位下拉'],
@@ -2951,7 +2953,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
       { n:'哑铃卧推', g:'A', sets:3, rep:'8–10', kg:22, rest:120, m:'chest' },
       { n:'上斜杠铃卧推', g:'A', sets:3, rep:'8–10', kg:50, rest:120, m:'chest' },
       { n:'器械推胸', g:'A', sets:3, rep:'10–12', kg:40, rest:90, m:'chest' },
-      { n:'史密斯卧推', g:'A', sets:3, rep:'8–10', kg:50, rest:120, m:'chest' },
+      { n:'史密斯杠铃卧推', g:'A', sets:3, rep:'8–10', kg:50, rest:120, m:'chest' },
       { n:'绳索夹胸', g:'B', sets:3, rep:'12–15', kg:15, rest:60, m:'chest' },
       { n:'站姿夹胸', g:'B', sets:3, rep:'12–15', kg:15, rest:60, m:'chest' },
       { n:'蝴蝶机夹胸', g:'B', sets:3, rep:'12–15', kg:20, rest:60, m:'chest' },
@@ -4179,7 +4181,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
   }
 
   /* ---------- 启动版本比对（同热量账本） ---------- */
-  var APP_VERSION = 'v7.62';
+  var APP_VERSION = 'v7.63';
   /* 版本徽标统一从 APP_VERSION 取，不再写死在 HTML（v7.05） */
   $$('.btag, .vtag').forEach(function(el){ el.textContent = APP_VERSION; });
   var relVal = $('#openRel .val'); if (relVal) relVal.textContent = APP_VERSION;
@@ -4217,6 +4219,8 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
 
   /* ---------- 更新记录 ---------- */
   var RELEASES = [
+    { v:'v7.63', d:'12-23', items:[
+      '改：AI 规划只排高效的增肌基本动作 —— 卧推用杠铃 / 史密斯杠铃 / 上斜杠铃，侧平举用哑铃 / 器械；去掉绳索侧平举、绳索夹胸、绳索下压、绳索弯举、面拉、哑铃卧推、仰卧哑铃臂屈伸、坐姿集中弯举等变式' ] },
     { v:'v7.62', d:'12-23', items:[
       '修：首页「今天的动作」只有 2 张卡（计划页写 5 动作 · 17 组）—— v7.60 重排模板前按动作名「移除」过的旧记录（高位下拉 / 坐姿绳索划船 / 锤式弯举 等）把新模板里的同名动作吞了；旧的移除记录作废，采用新方案时也清一次' ] },
     { v:'v7.61', d:'12-23', items:[
