@@ -848,6 +848,8 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
 .chip:active{transform:scale(.96);filter:brightness(1.1) saturate(1.06)}
 .chip.on{background:rgba(228,0,43,.12);border-color:rgba(228,0,43,.42);color:var(--lime);font-weight:650}
 .sheet .cta{position:static;width:100%;margin-top:8px}
+#aiSheet{padding:32px 20px 20px}
+#aiSheet .hint{padding:0}
 
 .think{display:flex;flex-direction:column;gap:11px;padding:6px 0 4px}
 .think div{
@@ -1612,7 +1614,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
         <div class="field">
           <label>每周能练</label>
           <div class="chips" data-f="days">
-            <button class="chip">2</button><button class="chip">3</button><button class="chip">4</button><button class="chip">5</button><button class="chip on">6</button>
+            <button class="chip">3</button><button class="chip on">4</button>
           </div>
         </div>
         <div class="field">
@@ -3888,7 +3890,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
   mask.addEventListener('click', closeSheets);
 
   /* ---------- AI 规划 ---------- */
-  var pick = { goal:'增肌', days:'6', gear:'商业健身房', level:'1–2 年' };
+  var pick = { goal:'增肌', days:'4', gear:'商业健身房', level:'1–2 年' };
   $$('.chips').forEach(function(group){
     group.addEventListener('click', function(e){
       var chip = e.target.closest('.chip');
@@ -3899,43 +3901,12 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     });
   });
 
+  var lastPlan = null;
   function buildPlan(){
-    var d = parseInt(pick.days, 10);
-    var lvl = pick.level;
-    if (d <= 2){
-      return {
-        name:'全身 · 每周 ' + d + ' 练',
-        desc:'每个动作都是多关节复合动作，每次练全身。频率太低时，全身训练比分化更划算：同样的时间，每个肌群被刺激的次数更多。'
-      };
-    }
-    if (d === 3){
-      if (lvl === '新手'){
-        return {
-          name:'全身 · 每周 3 练',
-          desc:'新手阶段动作质量优先，全身训练能让每个肌群一周被练到 3 次，同时留出充足恢复。约 8 周后再转分化。'
-        };
-      }
-      return {
-        name:'三分化 · 推拉腿',
-        desc:'每周 3 练刚好跑完一轮推拉腿。每个肌群一周 1 次，但单次容量给足，适合时间紧但能练透的人。'
-      };
-    }
-    if (d === 4){
-      return {
-        name:'上下肢分化 · 每周 4 练',
-        desc:'上肢 / 下肢各 2 次，每个肌群一周被刺激 2 次，是增肌效率与恢复成本之间最稳的平衡点。'
-      };
-    }
-    if (d === 5){
-      return {
-        name:'四分化 · 胸背腿肩 + 弱项',
-        desc:'第 5 天留给弱项或手臂。前 4 天把大肌群排满，第 5 天补容量，避免单一肌群周容量过高。'
-      };
-    }
-    return {
-      name:'三分化 · 推拉腿 ×2',
-      desc:'每周 6 练跑两轮推拉腿，每个肌群一周 2 次、间隔 72 小时。8 周为一个大周期，第 5 周自动减载 30%。'
-    };
+    var d = (parseInt(pick.days, 10) === 3) ? 3 : 4;
+    var mode = pick.goal === '减脂' ? 'fat' : 'std';
+    var sp = (mode === 'fat' && SPLITS_FAT[d]) ? SPLITS_FAT[d] : SPLITS[d];
+    return { days:d, mode:mode, name:sp.label, desc:sp.desc };
   }
 
   $('#genBtn').addEventListener('click', function(){
@@ -3949,7 +3920,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
       if (k < items.length){ items[k].classList.add('on'); k++; }
       else {
         clearInterval(t);
-        var p = buildPlan();
+        var p = buildPlan(); lastPlan = p;
         $('#resName').textContent = p.name;
         $('#resDesc').textContent = p.desc;
         $('#aiThink').hidden = true;
@@ -3964,9 +3935,10 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
   });
 
   $('#useBtn').addEventListener('click', function(){
-    var name = $('#resName').textContent, desc = $('#resDesc').textContent;
-    $('#splitName').textContent = name;
-    $('#splitDesc').textContent = desc;
+    if (!lastPlan) return;
+    splitMode = lastPlan.mode;
+    store.splitMode = splitMode;
+    setSplit(lastPlan.days);   /* 写 store.splitDays + 重画周排布/今日/计划 */
     closeSheets();
     setTab('plan');
   });
@@ -4202,7 +4174,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
   }
 
   /* ---------- 启动版本比对（同热量账本） ---------- */
-  var APP_VERSION = 'v7.60';
+  var APP_VERSION = 'v7.61';
   /* 版本徽标统一从 APP_VERSION 取，不再写死在 HTML（v7.05） */
   $$('.btag, .vtag').forEach(function(el){ el.textContent = APP_VERSION; });
   var relVal = $('#openRel .val'); if (relVal) relVal.textContent = APP_VERSION;
@@ -4240,6 +4212,10 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
 
   /* ---------- 更新记录 ---------- */
   var RELEASES = [
+    { v:'v7.61', d:'12-23', items:[
+      '修：AI 规划弹层内容左右没有内边距，标题/方案卡/按钮贴着圆角被切；现在和设置页一样左右留 20',
+      '修：点「采用此方案」没有真正换计划 —— 现在按选的目标（减脂=减脂版）和天数（3/4 天）切分化并写回本地，本周排布与今日动作组数同步变',
+      '改：AI 规划「每周能练」只留 App 支持的 3 / 4 天（2/5/6 天档早先已删，避免生成了用不了的方案）' ] },
     { v:'v7.60', d:'12-22', items:[
       '改：三分化精简重设计 —— 每天固定 5 个动作，去掉重叠的低效动作（哑铃飞鸟 / 颈后臂屈伸 / 反手高位下拉 / 杠铃划船 / 腿屈伸 / 反向飞鸟），每个动作按你的身体数据（66.4kg · 174cm）单独定组数、次数、休息',
       '改：起始重量改成按你最近实际练过的重量来（卧推 50、下拉 55、腿举 80、深蹲 30 等），不是统一估的' ] },
