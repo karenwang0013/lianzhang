@@ -2526,8 +2526,8 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     push3: [
       {n:'平板杠铃卧推',g:'S',sets:4,rep:'8–10',kg:50,rest:120,m:'chest'},
       {n:'上斜杠铃卧推',g:'A',sets:3,rep:'10–12',kg:25,rest:120,m:'chest'},
-      {n:'蝴蝶机夹胸',g:'A',sets:3,rep:'12–15',kg:35,rest:60,m:'chest'},
-      {n:'坐姿哑铃推肩',g:'B',sets:3,rep:'10–12',kg:12.5,rest:90,m:'shoulder'},
+      {n:'坐姿哑铃推肩',g:'A',sets:3,rep:'10–12',kg:12.5,rest:90,m:'shoulder'},
+      {n:'哑铃侧平举',g:'A',sets:4,rep:'12–15',kg:7.5,rest:60,m:'shoulder'},
       {n:'窄距卧推',g:'B',sets:3,rep:'10–12',kg:25,rest:90,m:'triceps'}
     ],
     pull3: [
@@ -2542,7 +2542,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
       {n:'腿举',g:'A',sets:3,rep:'10–12',kg:80,rest:120,m:'quads'},
       {n:'罗马尼亚硬拉',g:'A',sets:3,rep:'10–12',kg:30,rest:120,m:'hamstring'},
       {n:'坐姿腿弯举',g:'B',sets:3,rep:'12–15',kg:50,rest:60,m:'hamstring'},
-      {n:'哑铃侧平举',g:'B',sets:4,rep:'12–15',kg:7.5,rest:60,m:'shoulder'}
+      {n:'站姿提踵',g:'B',sets:3,rep:'15–20',kg:60,rest:45,m:'calves'}
     ],
     ct4: [
       {n:'史密斯杠铃卧推',g:'S',sets:4,rep:'8–12',kg:30,rest:120,m:'chest'},
@@ -2561,8 +2561,8 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     sho4: [
       {n:'坐姿哑铃推肩',g:'S',sets:4,rep:'8–12',kg:20,rest:120,m:'shoulder'},
       {n:'哑铃侧平举',g:'A',sets:4,rep:'12–15',kg:7.5,rest:60,m:'shoulder'},
+      {n:'器械侧平举',g:'A',sets:3,rep:'12–15',kg:20,rest:60,m:'shoulder'},
       {n:'俯身飞鸟',g:'B',sets:3,rep:'12–15',kg:8,rest:45,m:'shoulder'},
-      {n:'悬垂举腿',g:'B',sets:3,rep:'15–20',kg:0,rest:60,m:'core'},
       {n:'卷腹',g:'B',sets:3,rep:'15–20',kg:0,rest:45,m:'core'}
     ],
     lg4: [
@@ -2589,8 +2589,8 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
       {n:'平板杠铃卧推',g:'S',sets:4,rep:'6–8',kg:80,rest:150,m:'chest'},
       {n:'上斜杠铃卧推',g:'A',sets:3,rep:'8–10',kg:25,rest:120,m:'chest'},
       {n:'窄距卧推',g:'A',sets:3,rep:'8–10',kg:20,rest:90,m:'triceps'},
-      {n:'蝴蝶机夹胸',g:'B',sets:3,rep:'12–15',kg:35,rest:60,m:'chest'},
-      {n:'双杠臂屈伸',g:'B',sets:3,rep:'力竭',kg:0,rest:90,m:'triceps'}
+      {n:'哑铃侧平举',g:'A',sets:4,rep:'12–15',kg:7.5,rest:60,m:'shoulder'},
+      {n:'蝴蝶机夹胸',g:'B',sets:3,rep:'12–15',kg:35,rest:60,m:'chest'}
     ],
     fpull: [
       {n:'引体向上',g:'S',sets:4,rep:'力竭-1',kg:0,rest:120,m:'back'},
@@ -2606,7 +2606,6 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
       {n:'腿举',g:'A',sets:3,rep:'10–12',kg:120,rest:90,m:'quads'},
       {n:'腿弯举',g:'B',sets:3,rep:'12',kg:35,rest:60,m:'hamstring'},
       {n:'站姿提踵',g:'B',sets:3,rep:'15',kg:60,rest:45,m:'calves'},
-      {n:'坐姿哑铃推肩',g:'A',sets:3,rep:'10',kg:20,rest:90,m:'shoulder'},
       {n:'卷腹',g:'B',sets:3,rep:'15–20',kg:0,rest:45,m:'core'}
     ],
     fshoulder: [
@@ -2618,25 +2617,25 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
   };
 
   var TITLE = {
-    push3:['胸+肩+三头','PUSH','卧推 · 上斜 · 夹胸 · 推肩 · 窄距',50],
+    push3:['胸+肩+三头','PUSH','卧推 · 上斜 · 推肩 · 侧平举 · 窄距',50],
     pull3:['背+二头','PULL','下拉 · 划船 · 弯举',50],
-    legs3:['腿+肩','LEGS','深蹲 · 腿举 · 硬拉 · 侧平举',55],
+    legs3:['腿','LEGS','深蹲 · 腿举 · 硬拉 · 弯腿 · 提踵',55],
     ct4:['胸+三头','CHEST · TRI','卧推 · 上斜 · 夹胸 · 三头',50],
     bb4:['背+二头','BACK · BI','引体 · 划船 · 下拉 · 二头',50],
-    sho4:['肩+腹','SHOULDER · ABS','推肩 · 中束 · 后束 · 腹',45],
+    sho4:['肩+腹','SHOULDER · ABS','推肩 · 侧平举 · 器械侧 · 后束 · 腹',45],
     lg4:['腿+核心','LEGS · CORE','深蹲 · 硬拉 · 弯举 · 小腿 · 平板',55],
     ub:['胸背+手臂','UPPER','卧推 · 引体 · 侧 · 二头',50],
     sl2:['肩+腿','SHO · LEGS','深蹲 · 硬拉 · 推 · 侧',50],
-    fpush:['推','PUSH','胸 · 三头 · 前束',50],
+    fpush:['推','PUSH','胸 · 三头 · 肩中束',50],
     fpull:['拉','PULL','背 · 二头 · 后束',50],
-    flegs:['腿+肩','LEGS','股四 · 腘绳 · 肩',60],
+    flegs:['腿+核心','LEGS','股四 · 腘绳 · 小腿 · 腹',60],
     fshoulder:['肩','SHOULDER','前 · 中 · 后束',40]
   };
 
   /* v7.46：分化改成「循环」—— 不按星期排，练完一轮接着下一轮（他那条视频的核心）。 */
   var SPLITS = {
     3:{ label:'三分化 · 精简版 · 每天 5 个动作（基础版 · 一周 3 练）', cycle:['push3','rest','pull3','rest','legs3','rest','rest'],
-        desc:'周一胸+三头 → 周二休 → 周三背+二头 → 周四休 → 周五腿+肩 → 周六周日休，一周练 3 天。' },
+        desc:'周一胸+肩+三头 → 周二休 → 周三背+二头 → 周四休 → 周五腿 → 周六周日休，一周练 3 天。' },
     4:{ label:'四分化 · 胸三头 / 背二头 / 肩腹 / 腿核心（进阶版 · 7 天一轮）', cycle:['ct4','rest','bb4','rest','sho4','rest','lg4'],
         desc:'胸+三头 → 休 → 背+二头 → 休 → 肩+腹 → 休 → 腿+核心；腿之后直接接下一轮。' }
   };
@@ -2644,7 +2643,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
   /* v7.52：循环按星期走（周一→周日），不再按日期差算锚点 */
   function cycOf(n){ return splitObj(n).cycle || []; }
   var SPLITS_FAT = {
-    3:{ label:'减脂三分化 · 推 / 拉 / 腿肩', desc:'三次练完全身，练一休一；有氧放休息日，每周最多 2–3 次、每次不超过 30 分钟。',
+    3:{ label:'减脂三分化 · 推 / 拉 / 腿', desc:'三次练完全身，练一休一；有氧放休息日，每周最多 2–3 次、每次不超过 30 分钟。',
         cycle:['fpush','rest','fpull','rest','flegs','rest','rest'] },
     4:{ label:'减脂四分化 · 胸臂 / 背臂 / 肩 / 腿', desc:'四次练完全身，练二休一；有氧放休息日或练后。',
         cycle:['fpush','rest','fpull','rest','fshoulder','rest','flegs'] }
@@ -4181,7 +4180,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
   }
 
   /* ---------- 启动版本比对（同热量账本） ---------- */
-  var APP_VERSION = 'v7.63';
+  var APP_VERSION = 'v7.64';
   /* 版本徽标统一从 APP_VERSION 取，不再写死在 HTML（v7.05） */
   $$('.btag, .vtag').forEach(function(el){ el.textContent = APP_VERSION; });
   var relVal = $('#openRel .val'); if (relVal) relVal.textContent = APP_VERSION;
@@ -4219,6 +4218,8 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
 
   /* ---------- 更新记录 ---------- */
   var RELEASES = [
+    { v:'v7.64', d:'12-23', items:[
+      '改：肩不再附带在腿日 —— 三分化推日加 4 组哑铃侧平举、腿日去掉侧平举换成提踵；四分化肩日加强成 4 个动作 14 组（推肩 / 哑铃侧平举 / 器械侧平举 / 俯身飞鸟）；减脂版同样把肩放回推日/独立肩日' ] },
     { v:'v7.63', d:'12-23', items:[
       '改：AI 规划只排高效的增肌基本动作 —— 卧推用杠铃 / 史密斯杠铃 / 上斜杠铃，侧平举用哑铃 / 器械；去掉绳索侧平举、绳索夹胸、绳索下压、绳索弯举、面拉、哑铃卧推、仰卧哑铃臂屈伸、坐姿集中弯举等变式' ] },
     { v:'v7.62', d:'12-23', items:[
