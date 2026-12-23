@@ -2659,9 +2659,13 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
      按动作名永久隐藏，于是 11-13 那天删过的腿日动作在所有日子一起消失（11-20 练的记录还在，只是卡片不显示）。
      只删值 === 1 的误译条目；真正点过「移除」存的是时间戳，保留。
      hide 在 cloudMerge 里是并集（本地优先），删掉的键会被云端那条拉回来，所以每次启动和每次合并后都要再扫一遍。 */
+  /* v7.62：hide 是按动作名永久移除；v7.60 重排三分化后，老的 hide（高位下拉/坐姿绳索划船/锤式弯举…）
+     把新模板里的同名动作也吞了，首页只剩 2 张卡。v7.60 之前的 hide 一律作废；采用新方案时重置一次。 */
+  var HIDE_EPOCH = new Date('2026-12-22T00:00:00+08:00').getTime();
   function unHide28(){
     if (!store.hide) return;
-    Object.keys(store.hide).forEach(function(n){ if (store.hide[n] === 1) delete store.hide[n]; });
+    var cut = Math.max(HIDE_EPOCH, store.hideResetAt || 0);
+    Object.keys(store.hide).forEach(function(n){ if (store.hide[n] === 1 || !(store.hide[n] >= cut)) delete store.hide[n]; });
   }
   unHide28();
   if (!store.weights) store.weights = {};
@@ -3938,6 +3942,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     if (!lastPlan) return;
     splitMode = lastPlan.mode;
     store.splitMode = splitMode;
+    store.hideResetAt = Date.now(); store.hide = {};   /* 新方案带出完整动作，不被旧的「移除」吞掉 */
     setSplit(lastPlan.days);   /* 写 store.splitDays + 重画周排布/今日/计划 */
     closeSheets();
     setTab('plan');
@@ -4174,7 +4179,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
   }
 
   /* ---------- 启动版本比对（同热量账本） ---------- */
-  var APP_VERSION = 'v7.61';
+  var APP_VERSION = 'v7.62';
   /* 版本徽标统一从 APP_VERSION 取，不再写死在 HTML（v7.05） */
   $$('.btag, .vtag').forEach(function(el){ el.textContent = APP_VERSION; });
   var relVal = $('#openRel .val'); if (relVal) relVal.textContent = APP_VERSION;
@@ -4212,6 +4217,8 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
 
   /* ---------- 更新记录 ---------- */
   var RELEASES = [
+    { v:'v7.62', d:'12-23', items:[
+      '修：首页「今天的动作」只有 2 张卡（计划页写 5 动作 · 17 组）—— v7.60 重排模板前按动作名「移除」过的旧记录（高位下拉 / 坐姿绳索划船 / 锤式弯举 等）把新模板里的同名动作吞了；旧的移除记录作废，采用新方案时也清一次' ] },
     { v:'v7.61', d:'12-23', items:[
       '修：AI 规划弹层内容左右没有内边距，标题/方案卡/按钮贴着圆角被切；现在和设置页一样左右留 20',
       '修：点「采用此方案」没有真正换计划 —— 现在按选的目标（减脂=减脂版）和天数（3/4 天）切分化并写回本地，本周排布与今日动作组数同步变',
@@ -5213,6 +5220,7 @@ h1 .en{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--muted2)}
     });
     out.settings = Object.assign({}, (remote && remote.settings) || {}, (local && local.settings) || {});
     out.unit = (local && local.unit) || (remote && remote.unit) || 'kg';
+    out.hideResetAt = Math.max((local && local.hideResetAt) || 0, (remote && remote.hideResetAt) || 0);
     return out;
   }
 
